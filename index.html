@@ -579,7 +579,7 @@ function drawOrder(){
 }
 // print sheet: one vector SVG in exact millimetres, photo + crop marks on all 4 corners
 function printSheet(url,w,h){
-  const M=12,g=2,L=7,W=w+2*M,H=h+2*M,ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;let m='';
+  const M=12,g=0,L=7,W=w+2*M,H=h+2*M,ln=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;let m='';
   for(const[x,sx]of[[M,-1],[M+w,1]])for(const[y,sy]of[[M,-1],[M+h,1]]){
     m+=ln(x+sx*g,y,x+sx*(g+L),y)+ln(x,y+sy*g,x,y+sy*(g+L));}
   $('cropBox').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}mm" height="${H}mm" viewBox="0 0 ${W} ${H}"><image href="${url}" x="${M}" y="${M}" width="${w}" height="${h}" preserveAspectRatio="none"/><g stroke="#000" stroke-width="0.25" stroke-linecap="butt">${m}</g></svg>`;
